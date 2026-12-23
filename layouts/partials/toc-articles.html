@@ -1,0 +1,18 @@
+{{- /*
+  The articles of a category, with their authors, as in a table of contents.
+  Context: dict pages, and optionally labelledby (id of the element naming the list).
+*/ -}}
+{{ with .pages }}
+  <ul class="toc-article-list"{{ with $.labelledby }} aria-labelledby="{{ . }}"{{ end }}>
+    {{ range . }}
+      <li class="toc-article">
+        <a href="{{ .RelPermalink }}"><h3 class="toc-article-title">{{ .LinkTitle }}</h3></a>
+        {{ with .Params.authors }}
+          <ul class="toc-article-authors">
+            {{ range . }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        {{ end }}
+      </li>
+    {{ end }}
+  </ul>
+{{ end }}

@@ -1,0 +1,244 @@
+/* article page */
+.article-page {
+  width: 100%;
+  flex: 1;
+  gap: 2rem;
+  /* a screen-high page of columns */
+  --sheet-height: calc(100vh - 6rem);
+
+  .title {
+    font-size: clamp(2.25rem, 9vw, 5rem);
+    line-height: 0.95;
+    text-transform: uppercase;
+  }
+
+  .article-byline {
+    padding-top: 2rem;
+    padding-left: 5rem;
+    font-size: 1.25rem;
+    text-transform: uppercase;
+  }
+
+  /* edition articles are set in three columns, like the printed magazine, and broken into
+     screen-high pages (article-pages.js reads --paginate) */
+  &.is-columned .article-content {
+    --paginate: yes;
+    columns: 3;
+    column-gap: 3rem;
+    max-width: none;
+  }
+
+  .article-content {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    max-width: 42rem;
+    hyphens: auto;
+
+    p + p {
+      margin-top: 1rem;
+    }
+
+    /* the reset strips list padding, which leaves the markers outside the text */
+    ul,
+    ol {
+      padding-left: 1.5em;
+    }
+
+    /* footnotes set apart from the text, and from each other */
+    .footnotes {
+      padding-top: 2rem;
+
+      hr {
+        margin-bottom: 1rem;
+      }
+
+      li + li {
+        margin-top: 0.5rem;
+      }
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    /* price tables: caption paragraph above, breathing room below */
+    p + table {
+      margin-top: 0.75rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    th,
+    td {
+      padding: 0.5rem 1rem 0.5rem 0;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid currentColor;
+    }
+
+    th {
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      border-bottom-width: 2px;
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* the sheets carry the columns once the script has paginated */
+    &.is-paginated {
+      columns: auto;
+    }
+
+    .article-sheet {
+      columns: 3;
+      column-gap: 3rem;
+      column-fill: auto;
+      height: var(--sheet-height);
+    }
+
+    /* a heading carried to a new page shouldn't push it down */
+    .article-sheet > :first-child {
+      padding-top: 0;
+    }
+
+    /* a last page whose text ends in the first column needs no more height
+       than that text; any taller page keeps filling column after column */
+    .article-sheet.is-single-column {
+      height: auto;
+    }
+
+    .page-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 2rem 0;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+
+      &::before,
+      &::after {
+        content: "";
+        width: 3rem;
+        height: 1px;
+        /* toned down so a solid bar reads as light as the small label */
+        background: currentColor;
+        opacity: 0.6;
+      }
+    }
+
+    /* end mark on the final paragraph */
+    &:not(.is-paginated) > p:last-of-type::after,
+    .article-sheet > p.is-text-end::after {
+      content: "■";
+      margin-left: 1rem;
+    }
+
+    h2,
+    h3 {
+      padding-top: 2rem;
+      padding-bottom: 1rem;
+      break-inside: avoid;
+      break-after: avoid;
+    }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-style: italic;
+      line-height: 1.1;
+    }
+
+    h3 {
+      font-family: var(--font-archivo);
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    /* the author list rides along in the columns, after the text */
+    .article-authors {
+      padding-top: 2rem;
+    }
+
+    .article-author {
+      position: relative;
+      padding-left: 1.25rem;
+      break-inside: avoid;
+    }
+
+    .article-author + .article-author {
+      padding-top: 0.75rem;
+    }
+
+    .article-author::before {
+      content: "";
+      position: absolute;
+      top: 0.45rem;
+      left: 0;
+      width: 0.55rem;
+      height: 0.55rem;
+      border: 1px dotted currentColor;
+      border-radius: 50%;
+    }
+
+    .article-author-name {
+      font-family: var(--font-sans);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .article-author-description {
+      font-style: italic;
+      text-transform: none;
+    }
+  }
+}
+
+@media (max-width: 64rem) {
+  /* edition articles: two columns (only the sheets carry columns once paginated) */
+  .article-page.is-columned .article-content:not(.is-paginated),
+  .article-page .article-content .article-sheet {
+    columns: 2;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* article pages */
+  .article-page .article-byline {
+    padding-top: 1rem;
+    padding-left: 0;
+    font-size: 1rem;
+  }
+
+  /* one continuous column, no pages */
+  .article-page.is-columned .article-content {
+    --paginate: no;
+  }
+
+  .article-page.is-columned .article-content:not(.is-paginated) {
+    columns: auto;
+  }
+
+  .article-page .article-content h2 {
+    font-size: 1.5rem;
+  }
+
+  .article-page .article-content h3 {
+    font-size: 1.25rem;
+  }
+}

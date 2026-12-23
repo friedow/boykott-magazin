@@ -1,0 +1,63 @@
+/* components */
+menu {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: block;
+  }
+}
+
+/* section label */
+.section-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+/* date field */
+.date-field {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 300;
+}
+
+.date-label {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+button,
+.btn {
+  align-self: flex-start;
+  display: inline-block;
+  background: black;
+  color: white;
+  text-align: center;
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-weight: 300;
+  font-size: 1rem;
+  border: none;
+  cursor: pointer;
+
+  &:hover {
+    background: #333;
+  }
+}

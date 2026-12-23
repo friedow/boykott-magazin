@@ -1,0 +1,44 @@
+/* news page: image on the left, title, date and text on the right */
+.news {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+
+  &.has-image {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3rem;
+    align-items: start;
+  }
+}
+
+.news-image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.news-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  container-type: inline-size;
+
+  /* sized to the column, so the longest words fit beside the image and on phones */
+  .title {
+    font-size: clamp(1.5rem, 9cqi, 5rem);
+  }
+
+  /* long links would otherwise widen the column */
+  .article-content {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* news page: image above the text */
+  .news.has-image {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,13 @@
+{{ define "main" }}
+  <main class="article-page category-page">
+    {{ partial "content.html" . }}
+
+    {{/* the short intro fills one column; the other two list the category's articles */}}
+    {{ with .Pages.ByWeight }}
+      <nav class="category-articles" aria-labelledby="category-articles-heading">
+        <h2 class="section-label" id="category-articles-heading">In dieser Rubrik</h2>
+        {{ partial "toc-articles.html" (dict "pages" .) }}
+      </nav>
+    {{ end }}
+  </main>
+{{ end }}

@@ -1,0 +1,13 @@
+.direnv/
+
+.hugo_build.lock
+public/
+resources/
+magazin/
+# written by Hugo's js.Build for editors
+assets/jsconfig.json
+# fonts and MapLibre from the flake, linked by `nix develop`
+.web-assets
+
+.DS_Store
+*.sw*

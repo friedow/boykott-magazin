@@ -1,0 +1,247 @@
+/* shop map: the list on the left, the map beside it, following the scroll */
+/* the finder spans the page, the text above keeps its measure */
+.article-page .article-content:has(.shop-finder) {
+  max-width: none;
+
+  > p {
+    max-width: 42rem;
+  }
+}
+
+.shop-finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 3rem;
+  align-items: start;
+  padding-top: 2rem;
+
+  /* no map (no WebGL, map library missing): the list alone; without scripts see head.html */
+  &:has(> .shop-map[hidden]) {
+    display: block;
+  }
+
+  .shop-map {
+    grid-column: 2;
+    grid-row: 1;
+    position: sticky;
+    top: 2rem;
+    height: calc(100vh - 4rem);
+    min-height: 24rem;
+    border: 2px solid black;
+  }
+
+  .shop-list {
+    grid-column: 1;
+    grid-row: 1;
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+  }
+
+  .shop-city:first-child h2 {
+    padding-top: 0;
+  }
+
+  /* dotted ring like the author list, filled in for the shop on the map */
+  .shop {
+    position: relative;
+    padding-left: 1.25rem;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: 0.45rem;
+      left: 0;
+      width: 0.55rem;
+      height: 0.55rem;
+      border: 1px dotted currentColor;
+      border-radius: 50%;
+    }
+
+    &.is-active::before {
+      background: currentColor;
+      border-style: solid;
+    }
+
+    & + .shop {
+      margin-top: 0.75rem;
+    }
+  }
+
+  .shop-name {
+    display: block;
+  }
+
+  button.shop-name {
+    padding: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+
+    &:hover,
+    &:focus-visible {
+      background: none;
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+
+  .is-active .shop-name {
+    font-weight: 600;
+  }
+
+  .shop-meta {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    hyphens: manual;
+
+    a {
+      color: inherit;
+    }
+  }
+
+  /* markers: the favicon standing on the spot, a black count on merged ones */
+  .shop-marker {
+    width: 2.5rem;
+    height: 2.5rem; /* MARKER_HEIGHT in shop-map.js */
+    padding: 0;
+    background: none;
+
+    &:hover,
+    &:focus-visible,
+    &.is-hovered,
+    &.is-active {
+      background: none;
+      z-index: 1;
+
+      img {
+        transform: scale(1.3);
+      }
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 90%;
+      transition: transform 0.15s;
+    }
+  }
+
+  .shop-marker-count {
+    position: absolute;
+    top: -0.25rem;
+    right: -0.5rem;
+    min-width: 1.25rem;
+    padding: 0.125rem 0.25rem;
+    background: black;
+    color: white;
+    font-family: var(--font-archivo);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+  }
+
+  /* map furniture squared off and set in the site's type */
+  .maplibregl-ctrl-group {
+    border-radius: 0;
+    box-shadow: none;
+    border: 1px solid black;
+
+    button + button {
+      border-top-color: black;
+    }
+  }
+
+  .maplibregl-ctrl-attrib {
+    font-family: var(--font-sans);
+  }
+
+  .maplibregl-cooperative-gesture-screen {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+  }
+
+  .maplibregl-popup-tip {
+    display: none;
+  }
+
+  .maplibregl-popup-content {
+    padding: 1rem 2.5rem 1rem 1rem;
+    border: 2px solid black;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .maplibregl-popup-close-button {
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    color: black;
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    line-height: 1;
+  }
+}
+
+.shop-popup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.4;
+
+  .shop-popup-city {
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 400;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .shop-popup-name {
+    font-family: var(--font-archivo);
+    font-size: 1.25rem;
+    font-weight: 400;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  .shop-popup-links {
+    display: flex;
+    gap: 1rem;
+    font-family: var(--font-sans);
+
+    a {
+      color: inherit;
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  /* shop map: above the list, scrolling with the page */
+  .shop-finder {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+
+    .shop-map {
+      grid-column: 1;
+      position: relative;
+      top: auto;
+      height: 70vh;
+      min-height: 20rem;
+    }
+
+    .shop-list {
+      grid-column: 1;
+      grid-row: 2;
+    }
+  }
+}

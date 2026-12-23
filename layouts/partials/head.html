@@ -1,0 +1,29 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+
+  {{ partial "seo/meta.html" . }}
+
+  {{ hugo.Generator }}
+
+  {{ range .AlternativeOutputFormats -}}
+  <link rel="{{ .Rel }}" type="{{ .MediaType.Type }}" title="{{ site.Title }}" href="{{ .Permalink | safeURL }}">
+  {{ end -}}
+
+  {{- $css := resources.Get "css/main.css" | css.Build (dict "minify" hugo.IsProduction) | fingerprint }}
+  <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- /* scripts come with the partial or shortcode that needs them; the head only holds hints */}}
+  {{- if .HasShortcode "shop-map" }}
+  {{- /* MapLibre itself is loaded by the shortcode once the map comes near the screen; its tiles and glyphs come from here */}}
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  {{- /* the map takes its room from the first paint; without scripts there will be no map, so the list keeps it all */}}
+  <noscript><style>.shop-finder { display: block; } .shop-map { display: none; }</style></noscript>
+  {{- end }}
+
+  <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="32x32">
+  <link rel="icon" href="{{ "favicon.svg" | relURL }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ "apple-touch-icon.png" | relURL }}">
+  <link rel="manifest" href="{{ "site.webmanifest" | relURL }}">
+  <meta name="theme-color" content="#ffffff">
+</head>

@@ -1,0 +1,57 @@
+/* category page: the short intro takes the first of the three magazine
+   columns, the category's articles the other two */
+.category-page {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 3rem;
+  /* main grows to the window height; the rows shouldn't spread over it */
+  align-content: start;
+  align-items: start;
+
+  > * {
+    grid-column: 1 / -1;
+  }
+
+  .article-text {
+    grid-column: 1;
+  }
+
+  .category-articles {
+    grid-column: 2 / -1;
+
+    .section-label {
+      margin-top: 0;
+    }
+
+    /* the second column fills a page before the third takes the rest */
+    .toc-article-list {
+      columns: 2;
+      column-gap: 3rem;
+      column-fill: auto;
+      max-height: var(--sheet-height);
+    }
+  }
+}
+
+@media (max-width: 64rem) {
+  /* category page: the intro in one column, its articles in the other */
+  .category-page {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    .category-articles .toc-article-list {
+      columns: 1;
+      max-height: none;
+    }
+  }
+}
+
+@media (max-width: 48rem) {
+  /* category page: the articles below the intro */
+  .category-page {
+    grid-template-columns: minmax(0, 1fr);
+
+    .category-articles {
+      grid-column: 1;
+    }
+  }
+}

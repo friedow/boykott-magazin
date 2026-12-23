@@ -1,0 +1,276 @@
+/* editions page */
+.editions-page {
+  padding-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.edition-grid {
+  display: grid;
+  grid-template-columns: 1fr 12rem 1fr;
+  column-gap: 4rem;
+  min-height: 45rem;
+  align-items: center;
+}
+
+.edition-grid .edition-content {
+  grid-column: 1;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 25rem;
+  margin-left: auto;
+}
+
+.edition-grid .edition-title {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+}
+
+.edition-grid a:hover .edition-title {
+  text-decoration: underline;
+}
+
+.edition-grid .edition-description {
+  flex: 1;
+  font-weight: 300;
+  hyphens: auto;
+
+  p + p {
+    margin-top: 1rem;
+  }
+}
+
+.edition-grid .btn {
+  align-self: flex-start;
+}
+
+.edition-grid .edition-year {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: stretch;
+  container-type: size;
+  writing-mode: vertical-lr;
+  font-family: var(--font-archivo);
+  font-weight: 700;
+  letter-spacing: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  span {
+    font-size: 100cqw;
+    line-height: 1;
+  }
+}
+
+/* the cover is an image, or on the editions page a link around one */
+.edition-grid .edition-cover {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  width: auto;
+  max-width: 100%;
+  display: block;
+
+  img {
+    display: block;
+    width: 100%;
+  }
+}
+
+.edition-grid.flipped .edition-content {
+  grid-column: 3;
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.edition-grid.flipped .edition-cover {
+  grid-column: 1;
+}
+
+.editions-older {
+  border-top: 1px solid currentColor;
+}
+
+/* edition detail page */
+.edition-detail-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.edition-detail-page .edition-grid {
+  padding-bottom: 3rem;
+  border-bottom: 1px solid black;
+}
+
+.edition-detail-page .edition-title {
+  font-size: 2.5rem;
+  text-transform: uppercase;
+  font-weight: normal;
+}
+
+/* edition toc; its label set in Archivo like the category page's heading of the same list */
+.toc-heading {
+  column-span: all;
+  font-family: var(--font-archivo);
+}
+
+.edition-toc {
+  columns: 3;
+  column-gap: 3rem;
+}
+
+.toc-category {
+  break-inside: avoid;
+  break-after: avoid;
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.toc-category a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.toc-category a:hover {
+  text-decoration: underline;
+}
+
+.toc-category:nth-child(2) {
+  margin-top: 0;
+}
+
+.toc-article-list {
+  list-style: disc;
+  padding-left: 1.5rem;
+}
+
+.toc-article {
+  break-inside: avoid;
+  margin-bottom: 1.75rem;
+}
+
+/* an inline link around the block heading leaves an empty first line that
+   holds the bullet in Firefox, pushing the title below it */
+.toc-article > a {
+  display: block;
+}
+
+.toc-article-title {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: inherit;
+  text-decoration: none;
+  letter-spacing: 0.02em;
+}
+
+.toc-article a:hover .toc-article-title {
+  text-decoration: underline;
+}
+
+.toc-article-authors {
+  list-style: none;
+  margin-top: 0.1rem;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+@media (max-width: 64rem) {
+  /* editions: sideways year beside the cover, text below both */
+  .edition-grid {
+    grid-template-columns: 10rem minmax(0, 24rem);
+    justify-content: center;
+    column-gap: 3rem;
+    row-gap: 2rem;
+    min-height: 0;
+  }
+
+  .edition-grid.flipped {
+    grid-template-columns: minmax(0, 24rem) 10rem;
+  }
+
+  /* without the desktop min-height, consecutive editions would touch */
+  .edition-grid + .edition-grid {
+    margin-top: 7rem;
+  }
+
+  .edition-grid .edition-year {
+    grid-column: 1;
+  }
+
+  .edition-grid .edition-cover {
+    grid-column: 2;
+    width: 100%;
+  }
+
+  .edition-grid.flipped .edition-year {
+    grid-column: 2;
+  }
+
+  .edition-grid .edition-content,
+  .edition-grid.flipped .edition-content {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: 40rem;
+    margin: 0;
+  }
+
+  .edition-toc {
+    columns: 2;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* editions: year, cover and text stacked */
+  .edition-grid,
+  .edition-grid.flipped {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .edition-grid .edition-year,
+  .edition-grid.flipped .edition-year {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: auto;
+    container-type: normal;
+    writing-mode: horizontal-tb;
+    justify-content: flex-start;
+
+    span {
+      font-size: 4.5rem;
+    }
+  }
+
+  .edition-grid .edition-cover,
+  .edition-grid.flipped .edition-cover {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 24rem;
+  }
+
+  .edition-grid .edition-content,
+  .edition-grid.flipped .edition-content {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: none;
+  }
+
+  .edition-toc {
+    columns: 1;
+  }
+}

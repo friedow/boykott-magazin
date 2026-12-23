@@ -1,0 +1,4 @@
+{{- /* A deferred <script> for a script in assets/ (see js.html). Context: its path, e.g. js/menu.js. */ -}}
+{{- with partialCached "js.html" . . }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}

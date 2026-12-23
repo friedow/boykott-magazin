@@ -1,0 +1,37 @@
+/* donations: the GiroCode to scan, and the account beside it */
+.bank-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 3rem;
+  margin: 1rem 0 2rem;
+
+  .bank-account {
+    flex: 1 1 16rem;
+    hyphens: manual;
+  }
+
+  .bank-qr {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+
+    img {
+      display: block;
+      width: 10rem;
+      height: auto;
+      image-rendering: pixelated;
+      border: 2px solid black;
+    }
+
+    figcaption {
+      padding-top: 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-align: center;
+    }
+  }
+}

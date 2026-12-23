@@ -1,0 +1,8 @@
+{{- /* The newest edition's cover and where to buy it. Context: the edition (a section below /ausgaben). */ -}}
+<div class="current-edition">
+  <p class="section-label">Aktuelle Ausgabe</p>
+  {{ with .Params.image }}
+    {{ partial "img.html" (dict "src" . "alt" (printf "Cover %s" $.Title) "sizes" "home-sidebar") }}
+  {{ end }}
+  <a href="{{ relref . "/kaufen" }}" class="btn">Kaufen</a>
+</div>

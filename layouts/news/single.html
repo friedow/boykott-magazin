@@ -1,0 +1,17 @@
+{{ define "main" }}
+  <main class="article-page news-page">
+    <article class="news{{ with .Params.image }} has-image{{ end }}">
+      {{ with .Params.image }}
+        {{ partial "img.html" (dict "src" . "alt" "" "class" "news-image" "load" "high" "sizes" "half") }}
+      {{ end }}
+
+      <div class="news-body">
+        <h1 class="title">{{ .Title }}</h1>
+        {{ partial "date-field.html" (dict "date" .Date) }}
+        <div class="article-content">
+          {{ .Content }}
+        </div>
+      </div>
+    </article>
+  </main>
+{{ end }}

@@ -1,0 +1,132 @@
+# Autor:innen des Magazins. Der Schlüssel ist der Name, wie er in den
+# Artikel-Frontmatter unter params.authors steht; ein Name, der hier fehlt,
+# bricht den Build ab (Tippfehler).
+# Die Beschreibungen stammen aus den Kurzvitae der gedruckten Ausgaben.
+
+"Andreas Hechler":
+  description: "interessiert die Verbindung der kleinen mit den ganz großen Fragen, dem Individuum und der Gesellschaft, dem Alltag und der Herrschaft, der Therapie und der Revolution, der Psyche und der Macht. Er hat mit anderen die Ausgaben der Männerrundbriefe (maennerrundbrief.noblogs.org) und der Tuntentinte (tuntentinte.noblogs.org) online gestellt. Mehr unter: andreashechler.com"
+
+"Blu Doppe":
+  description: "gibt Workshops zu kritischer Auseinandersetzung mit Männlichkeit, zu Flirten und Konsens. Blu betreibt außerdem den Blog queertopia.blogsport.de"
+
+"Christian Dittloff":
+  description: 'arbeitet als Autor und Journalist in Berlin. 2018 erschien sein Debütroman “Das Weiße Schloss" über das Outsourcing von Elternschaft, 2021 der autobiographische Roman „Niemehrzeit – Das Jahr des Abschieds von meinen Eltern“. Momentan beschäftigt er sich literarisch mit (selbst-)kritischer Männlichkeitsbetrachtung und ist auf der Suche nach einer geeigneten Form.'
+
+"Fabian Ceska":
+  description: "studiert Gender & Queer Studies in Köln und hat Detox Identity (DI) mitbegründet. DI führt in unterschiedlichen Kontexten kritische Männlichkeitsarbeit durch. In Workshops mit jugendlichen Straftätern, mit pädagogischen Fachkräften oder mit Führungsteams von Technologiekonzernen geht es immer wieder um das Männlichkeitsversprechen und die komplexen Dynamiken von Betroffenheit und Privilegien. DI bietet Fortbildungen und Prozessbegleitungen zur Verbindung von Rassismuskritik und kritischer Männlichkeit an. https://www.detox-identity.de/"
+
+"FranZine":
+  description: "Ich bin agender, mehrfach neurodivergent und hab ME/CFS. Daher beschränkt sich mein Aktivismus hauptsächlich auf Dinge, die vom Sofa oder dem Bett aus gehen. Dann schreibe ich Texte oder Zines. Gelegentlich schaffe ich es auch einen Vortrag zu halten oder Workshop zu geben."
+
+"Friederike Beier":
+  description: "(sie/ihr) beschäftigt sich mit materialistischem Queer-Feminismus, sozialer Re_Produktionsarbeit, queerfeministischen und dekolonialen Theorien. Sie forscht, lehrt und arbeitet am Otto-Suhr-Institut für Politikwissenschaft an der FU Berlin. Außerdem gibt sie Bücher zu materialistischem Queer-Feminismus und eine Buchreihe zu den Theorien und Kämpfen der sozialen Reproduktion bei unrast heraus."
+
+"Gerhard Hafner":
+  description: "ist Psychologe und seit seinen ersten Männergruppen in den 1970er Jahren engagiert er sich in Projekten zur Veränderung von Männlichkeiten, seit ein paar Jahren auch in der Kampagne HeForShe von UNWomen Germany."
+
+"Gynformation":
+  description: "Wir sind ein Kollektiv queer-feministischer Aktivist*innen mit unterschiedlichen Hintergründen, die aus Patient*innen-perspektive für Selbstbestimmung im Kontext gynäkologischer Behandlungen eintreten"
+
+"Hanna Maria Lauter":
+  description: "(she/her) ist vor einigen Jahren nach Berlin gezogen, um dort mit ein wenig Distanz zur Heimat ihre Masterarbeit im Fach Kriminologie und Kriminalprävention zu beenden. Eine anschließende Publikation im Beltz Verlag motivierte sie, auch ihrem kreativen Schreiben eine Chance zu geben. Inzwischen konnte sie in einigen Magazinen veröffentlichen und 2022 auch als Autorin an Lesungen teilnehmen. Mehr Einblicke findet ihr auf Instagram unter lauter.worte"
+
+"Henri von Ask_Gerd_A":
+  description: "(kein Pronomen, they) wohnt in Berlin und ist dort seit 2021 Teil des Kollektivs Ask_Gerd_A und hat auch davor schon antisexistische Unterstützungsarbeit gemacht. Henri ist queer-feministische Selbstverteidigungs- und Selbstbehauptungstrainer*in."
+
+"hn. lyonga":
+  description: "is a Black, Queer, interdisciplinary writer, Poet, and currently the Neighbour in Residence at Gropius Bau “I live and work in Berlin. I have lived in other places - and they are still present in my body, my writings, and in my life in the diaspora. I have not come or arrived here on my own. I have arrived on the shoulders of others. My work focuses on writing, storytelling, community, ways of being and existing in space, and migrational inquiries pertinent to historically colonized and marginalized communities. Among other things, I am a neighbor, a (livelong) student, a founding member of the Black Student Union at Humboldt University, a member of the curatorial board of BARAZANI.berlin - Forum Kolonialismus und Widerstand and a member of the Field Narratives Collective, working on ideas of rural biographies, transgenerational and cross-continental storytelling. My work qualifies as Wake Work because it is labor within the space of paradoxes surrounding Black citizenship. And because it is the work of continuous inhabiting and rupturing of episteme - Christina Sharpe, In the Wake: On Blackness and Being.”"
+
+"Iven":
+  description: "arbeitet an einer besseren Welt und selbständig im Bereich der Prozessbegleitung und der Erwachsenenbildung zu Diskriminierungsverhältnissen, unter anderem mit den Schwerpunkten Rassismus, Sexismus, Adultismus, Geschlechterverhältnisse und Intersektionalität."
+
+"Jakob Eichler":
+  description: "denkt, dass wir uns mehr einfach mal ausprobieren und uns von theoretischen Schwierigkeiten nicht zu sehr in unserer Praxis abhalten lassen sollten. Trotz aller Mistigkeiten des Selbstbestimmungsgesetzes, freut sich Jakob darauf, den eigenen Geschlechtseintrag im Personenstand bald selbst zu bestimmen"
+
+"Jannik Böhm":
+  description: "Alle Autor*innen sind in der sexuellen und queeren Bildung tätig und verhüten erfolgreich mit der thermischen Methode."
+
+"Johanna Montanari":
+  description: 'arbeitet als Pressereferentin im Bereich Gleichstellungspolitik. Daneben schreibt, lektoriert, recherchiert und forscht sie in verschiedenen Kontexten vor allem zu Nahost, Medien, Postkolonialismus und Geschlecht. Im September 2023 erschien "Kuratierte Öffentlichkeit" bei transcript, ihre Doktorarbeit über postkoloniale journalistische Praxis in Jordanien.'
+
+"Jonas Köpsel":
+  description: "lebt in Leipzig. Neben der Auseinandersetzung mit Männlichkeit beschäftigt ihn aktuell die Frage nach guten Lernräumen für Rassismuskritik. Die autonome Therapiegruppe ist für ihn weiterhin ein wichtiger Kontext."
+
+"Joris Kern":
+  description: 'gibt seit 2009 Workshops zu sexuellem Konsens und seit 2018 auch Fortbildungen zum Thema für Fachkräfte in der Jugendarbeit. Außerdem ist Joris Mediator*in. Zwischendurch arbeitet Joris gerade auf dem Bau und genießt es, verschiedene Leben zu haben. Joris Essayband "Konsenskultur - gemeinsam größer denken" erscheint im März im Querverlag. www.kernforschen.de'
+
+"Julian Sorgo":
+  description: "lebt in Wien, ist dort als Trainer zu verschiedensten Themen aktiv und setzt sich mit Fragen zu Vermittlung und Lernprozessen auseinander. Ihm ist es wichtig anzumerken, dass dieser Text (wie vieles Andere) das Werk von vielen ist, auch wenn ihre Namen nicht genannt werden."
+
+"Karla Campari":
+  description: "…bleibt anonym. Sie dankt von Herzen den Menschen, die mit ihr an diesem Text gearbeitet haben."
+
+"Katharina Debus":
+  description: "bildet und schreibt zu Geschlechterverhältnissen, geschlechtlicher, sexueller und amouröser Vielfalt, Diskriminierung und Intersektionalität sowie Pädagogik zu diesen Themen. Dabei interessiert sie sich besonders für den Umgang mit Spannungsverhältnissen und Handlungsfähigkeit in Komplexität. www.katharina-debus.de"
+
+"Kritischer Adventskalender":
+  description: "[15.12.2021] 13. Türchen, das Konzept geht zurück auf die Arbeit von PoC Communitys hier besonders auf die Arbeit von HOLLABACK! In Zusammenarbeit mit Green Dot. Mehr dazu: https://www.ihollaback.org/bystander-resources"
+
+"Leni":
+  description: "Die Autorin hat sich viel mit sexualisierter Gewalt befasst, aus eigener Betroffenheit und auch im Rahmen kollektiver Arbeit dazu im Umfeld. Im Rahmen ihrer Tätigkeit an der Uni hat sie zum Umgang mit sexualisierter Gewalt im Hochschulkontext gearbeitet."
+
+"Lexy Ray":
+  description: "macht männlichkeitskritische Bildungsarbeit und sucht auch dabei immer wieder die Balance zwischen Konfrontation und Empathie. Abseits davon beschäftigt dey sich mit Klimagerechtigkeit, kooperativen Wirtschaftsformen und kreativem Ausdruck. lexyray.com"
+
+"Lukas Tau":
+  description: "(er/ihm) ist Teil der Redaktion. Mit seiner männlichen Identität ist er sich unsicher und findet das total ok."
+
+"Malte Täubrich":
+  description: "arbeitet bei Dissens – Institut für Bildung und Forschung e.V. mit einem Schwerpunkt auf sexualisierter Gewalt gegen (männliche*) Kinder und Jugendliche und deren Prävention sowie queeren Perspektiven auf sexualisierte Gewalt."
+
+"Mart Busche":
+  description: "beschäftigt sich aus queer-feministischer Perspektive mit Männlichkeiten und anderen Geschlechtern, Bildung in der Postmigrationsgesellschaft und (sexualisierten) Gewaltverhältnissen. Mart mag fetten Techno und legt den auch auf. Manchmal sind darin Melodien versteckt."
+
+"Masl Richter":
+  description: "Alle Autor*innen sind in der sexuellen und queeren Bildung tätig und verhüten erfolgreich mit der thermischen Methode."
+
+"Matthias Weser":
+  description: "ist immer nah an der Elbe zu finden - erst in Dresden, jetzt in Hamburg. Er arbeitet als Sozialarbeiter in der Suchthilfe sowie als Dozent an Hochschulen. Privat wie beruflich sucht er gesellschaftliche Nischen für Gegenkultur und die Möglichkeit von Solidarität in einer kapital- und leistungszentrierten Gesellschaft."
+
+"N.":
+  description: "Der Autor fühlt sich irgendwo zwischen Hannover, Berlin und Wien zu Hause. Ähnlich hin und her gerissen sieht er sich auf beruflicher Ebene. Arbeitet er einerseits in der Gewaltprävention mit Männern, versucht er andererseits in seiner akademischen Abschlussarbeit die Kritische Theorie in Fragen Männlichkeit fruchtbar zu machen. Da dieser Text einen sehr persönlichen Zugang wählte, möchte N. zur theoretischen Auseinandersetzung noch die Arbeiten von Barbara Umrath, Sebastian Winter und Caroline Sosat empfehlen."
+
+"Nicolas Klant":
+  description: "Alle Autor*innen sind in der sexuellen und queeren Bildung tätig und verhüten erfolgreich mit der thermischen Methode."
+
+"Olaf Stuve":
+  description: "forscht, lernt, bildet zum Thema Männlichkeiten/Geschlechterverhältnisse in Verbindung mit anderen Dimensionen gesellschaftlicher Ungleichheiten, Diskriminierungen und Herrschaftsverhältnisse."
+
+"Raphi Maier":
+  description: "forscht zu Männlichkeit, Homonegativität, queerer Subjektivierung und gibt sexualpädagogische Workshops für Jugendliche und Erwachsene. Raphi ist eine ableisierte, weiße, nicht-binäre Person mit akademischer Bildung und lebt und liebt in Wien."
+
+"René_ Rain Hornstein":
+  description: "benutzt das Pronomen em, ist nicht-binär, trans* und endo. Em lebt in Berlin und forscht zu verinnerlichter Trans*-Unterdrückung. Mehr unter: www.rhornstein.de"
+
+"Sebastian Thrul":
+  description: "ist Psychiater und Psychoanalytiker in Ausbildung in Basel und Freiburg. Er leitet die Sprechstunde für Transidentität und Geschlechterfragen der Psychiatrie Baselland und spricht im podcast «New Books in Psychoanalysis» mit Autor*innen neuer psychoanalytischer Literatur über ihre Bücher. In Texten und Vorträgen verknüpft er seine leidenschaftliche Beschäftigung mit der Psychoanalyse mit seinen Erfahrungen als Vater."
+
+"Sebastian van Vugt":
+  description: "interessiert sich für Unsichtbares und Unbesprechbares. So wurde er auf den Zusammenhang von Scham und Männlichkeiten aufmerksam, der ihn nicht mehr loslässt. Er verbringt einen Großteil seiner Zeit damit, Texte und Musik (als Baldabiou) zu schreiben, oder systemisch zu beraten."
+
+"Sichtbar & Selbstbestimmt":
+  description: "Die 4 Autor:innen sind Teil der Gruppe sichtbar und selbstbestimmt aus Leipzig. Die Gruppe arbeitet aus Betroffenenperspektiven unbezahlt, aus politischer Notwendigkeit heraus zum Thema sexualisierte Gewalt (sG) https://www.sichtbarundselbstbestimmt.org/ Für mehr Betroffenenperspektiven auf das Thema sexualisierte Gewalt empfehlen wir den Podcast zärtlich&zornig"
+
+"Tabs Gehrman":
+  description: "beschäftigt sich in historisch-politischer Bildungsarbeit mit dem Nationalsozialismus und der Geschichte und Gegenwart von Geschlechterverhältnissen, Feminismus und Männlichkeitskritik. Sein täglich Brot verdient er in einem kollektiv organisierten Lebensmittelgeschäft."
+
+"Ulla Wittenzellner":
+  description: "arbeitet seit vielen Jahren forschend und (sich selbst und andere) bildend zu Geschlechterverhältnissen und verzweifelt regelmäßig an ihnen. Mal mit Freude, mal mit Wut versucht sie, der Gesamtscheiße etwas entgegenzusetzen. Ulla ist Teil des Boykott Redaktionsteams."
+
+"Ulrike":
+  description: "ist 37 und lebt in Berlin. Oft nimmt sie den ganzen Scheiß mit Humor - wenn das nicht mehr geht, kommt zum Beispiel ein Text wie dieser dabei raus. Sie arbeitet am weniger arbeiten, ringt um Widersprüche, Kritik und Praxis, lernt zu streiten und versucht heiter zu bleiben - trotz alledem."
+
+# (noch) ohne Beschreibung
+"Dani": {}
+"e*space": {}
+"Gruppe MoRa": {}
+"Marko Randow": {}
+"Redaktion": {}
+"Redaktionsteam": {}
+"Ronja": {}
+"Tanja": {}
+"U’n’S": {}

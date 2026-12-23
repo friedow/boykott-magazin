@@ -1,0 +1,17 @@
+{{- /* The newest news, large at the top of the front page. Context: the news page. */ -}}
+<section class="hero">
+  <div class="hero-content">
+    <a href="{{ .RelPermalink }}"><h1>{{ .LinkTitle }}</h1></a>
+
+    <div class="hero-meta">
+      <p>{{ .Summary }}</p>
+      {{ partial "date-field.html" (dict "date" .Date) }}
+    </div>
+  </div>
+
+  {{ with .Params.image }}
+    <a class="hero-image" href="{{ $.RelPermalink }}">
+      {{ partial "img.html" (dict "src" . "alt" "" "load" "high" "sizes" "page") }}
+    </a>
+  {{ end }}
+</section>

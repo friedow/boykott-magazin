@@ -1,0 +1,24 @@
+{{- /*
+  Resource behind a site path: a page resource (/news/images/crowdfunding.webp is the resource
+  images/crowdfunding.webp of the /news section), else a file in assets/ (/boykott.svg is
+  assets/boykott.svg).
+  Context: the path, plain (front matter) or percent-encoded (Markdown).
+  Returns: the resource, or false when the path is neither.
+*/ -}}
+{{- $res := false -}}
+{{- with . -}}
+  {{- $src := (urls.Parse .).Path -}}
+  {{- $bundle := path.Dir (path.Dir $src) -}}
+  {{- $name := strings.TrimPrefix (printf "%s/" $bundle) $src -}}
+  {{- with site.GetPage $bundle -}}
+    {{- with .Resources.Get $name -}}
+      {{- $res = . -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if not $res -}}
+    {{- with resources.Get (strings.TrimPrefix "/" $src) -}}
+      {{- $res = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $res -}}

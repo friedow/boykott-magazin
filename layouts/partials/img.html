@@ -1,0 +1,54 @@
+{{- /*
+  <img> with the picture's intrinsic width and height, so the browser reserves its box before
+  the file arrives and nothing below it moves. Raster resources tell their size; SVGs their
+  viewBox.
+  Raster resources also come in narrower copies (srcset), so a phone or a narrow column does
+  not fetch the full-size file; `sizes` says how wide the picture is shown. (Not sizes="auto":
+  copies of a lazy picture made before it is in the page, as article-pages.js makes them,
+  ignore it and would fetch the widest file.)
+  Context: dict src (a site path, see resource.html), alt, and optionally sizes (a preset in
+  image-sizes.html; needed for raster pictures), title, class and load: "lazy" (default) for
+  pictures further down, "eager" for small ones on the first screen, "high" for the largest
+  thing on the first screen, fetched before everything else.
+*/ -}}
+{{- $load := .load | default "lazy" -}}
+{{- $src := .src -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- $srcset := slice -}}
+{{- with partial "resource.html" .src -}}
+  {{- $res := . -}}
+  {{- $src = $res.RelPermalink -}}
+  {{- if eq $res.MediaType.Type "image/svg+xml" -}}
+    {{- with findRESubmatch `viewBox="([^"]+)"` $res.Content 1 -}}
+      {{- $box := split (replaceRE `[\s,]+` " " (trim (index . 0 1) " ")) " " -}}
+      {{- $width = math.Round (float (index $box 2)) | int -}}
+      {{- $height = math.Round (float (index $box 3)) | int -}}
+    {{- end -}}
+  {{- else if eq $res.ResourceType "image" -}}
+    {{- $width = $res.Width -}}
+    {{- $height = $res.Height -}}
+    {{- if in (slice "jpeg" "png" "webp") $res.MediaType.SubType -}}
+      {{- /* a copy barely narrower than the file itself would save next to nothing */ -}}
+      {{- range slice 480 800 1200 1600 -}}
+        {{- if lt (float .) (mul $width 0.9) -}}
+          {{- $srcset = $srcset | append (printf "%s %dw" ($res.Resize (printf "%dx" .)).RelPermalink .) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- with $srcset -}}
+        {{- $srcset = $srcset | append (printf "%s %dw" $res.RelPermalink $width) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sizes := "" -}}
+{{- with $srcset -}}
+  {{- $sizes = index (partialCached "image-sizes.html" "") $.sizes -}}
+  {{- if not $sizes }}{{ errorf "img.html: %q is no preset in image-sizes.html (picture %s)" $.sizes $.src }}{{ end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .alt }}"
+  {{- with .title }} title="{{ . }}"{{ end }}
+  {{- with .class }} class="{{ . }}"{{ end }}
+  {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $sizes }}"{{ end }}
+  {{- if $width }} width="{{ $width }}" height="{{ $height }}"{{ end }}
+  {{- if eq $load "high" }} fetchpriority="high"{{ else if eq $load "lazy" }} loading="lazy"{{ end }} decoding="async" />

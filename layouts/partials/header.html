@@ -1,0 +1,40 @@
+<header>
+  <a href="{{ site.Home.RelPermalink }}">
+    {{ partial "img.html" (dict "src" site.Params.logo "alt" site.Title "load" "eager") }}
+  </a>
+
+  {{ with site.Menus.main }}
+    <button type="button" id="menu-toggle" class="menu-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menü">
+      <span class="menu-toggle-icon" aria-hidden="true"></span>
+    </button>
+
+    <nav id="site-nav">
+      <menu>
+        {{ range sort . }}
+          <li>
+            <a href="{{ .URL }}">{{ .Name }}</a>
+          </li>
+        {{ end }}
+      </menu>
+      {{ with site.Params.social }}
+        <menu class="social-links">
+          {{ with .instagram }}
+            <li>
+              <a href="{{ . }}" aria-label="Instagram" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+              </a>
+            </li>
+          {{ end }}
+          {{ with .facebook }}
+            <li>
+              <a href="{{ . }}" aria-label="Facebook" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              </a>
+            </li>
+          {{ end }}
+        </menu>
+      {{ end }}
+    </nav>
+    {{ partial "script.html" "js/menu.js" }}
+  {{ end }}
+</header>

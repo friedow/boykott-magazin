@@ -1,0 +1,4 @@
+{{- /* edition articles are set in columns (three, two, one), everything else in a 42rem measure */ -}}
+{{- $sizes := "measure" -}}
+{{- if and .Page.IsPage (eq .Page.Section "ausgaben") }}{{ $sizes = "columns" }}{{ end -}}
+{{- partial "img.html" (dict "src" .Destination "alt" .PlainText "title" .Title "sizes" $sizes) -}}

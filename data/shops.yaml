@@ -1,0 +1,425 @@
+# Läden, die das Magazin führen. Gerendert von {{< shop-map >}} auf /kaufen/ als Karte und Liste.
+# lat/lon: WGS84, Position des Ladens (OpenStreetMap).
+
+- city: "Basel, Schweiz"
+  shops:
+    - name: "Labyrinth Buchhandlung"
+      street: "Nadelberg 17"
+      locality: "4051 Basel"
+      url: "https://www.buchhandlung-labyrinth.ch/"
+      lat: 47.5581515
+      lon: 7.5856191
+- city: "Berlin"
+  shops:
+    - name: "Die Buchkönigin"
+      street: "Hobrechtstr. 65"
+      locality: "12047 Berlin"
+      url: "https://www.buchkoenigin.de/"
+      lat: 52.4895283
+      lon: 13.4263398
+    - name: "BUCHBOX! Kiezbuchhandlung"
+      street: "Greifswalder Straße 33"
+      locality: "10405 Berlin"
+      url: "http://www.buchboxberlin.de/"
+      lat: 52.5330787
+      lon: 13.4298958
+    - name: "Buchhandlung Libelle"
+      street: "Karl Kunger Str. 63"
+      locality: "12435 Berlin"
+      url: "https://www.libelle-berlin.de/"
+      lat: 52.4920271
+      lon: 13.4463054
+    - name: "Buchhandlung Paul+Paula"
+      street: "Pfarrstr. 121"
+      locality: "10317 Berlin"
+      url: "https://buchpaula.de/"
+      lat: 52.5043879
+      lon: 13.4765431
+    - name: "Buchhandlung Totsicher"
+      street: "Margaretenstr. 2"
+      locality: "10317 Berlin"
+      url: "https://www.totsicher.com"
+      lat: 52.5079577
+      lon: 13.4963707
+    - name: "LeseGlück"
+      street: "Ohlauer Str. 37"
+      locality: "10999 Berlin"
+      url: "https://www.leseglueck-berlin.de/"
+      lat: 52.4947003
+      lon: 13.4296961
+    - name: "Libelle Buchhandlung"
+      street: "Bänschstr. 44"
+      locality: "10247 Berlin"
+      url: "https://libelle-fhain.buchhandlung.de/shop/"
+      lat: 52.5181957
+      lon: 13.4643216
+    - name: "Other Nature alternativer Sexladen"
+      street: "Yorckstraße 75"
+      locality: "10965 Berlin"
+      url: "https://other-nature.de/"
+      lat: 52.4928757
+      lon: 13.3820025
+    - name: "Prinz Eisenherz Buchladen"
+      street: "Motzstraße 23"
+      locality: "10965 Berlin"
+      url: "https://prinz-eisenherz.buchkatalog.de/"
+      lat: 52.4978395
+      lon: 13.3487725
+    - name: "Schwankende Weltkugel"
+      street: "Kastanienallee 85"
+      locality: "10435 Berlin"
+      url: "https://www.buchladen-weltkugel.de/"
+      lat: 52.5373900
+      lon: 13.4092293
+    - name: "Schwarze Risse"
+      street: "Gneisenaustr. 2a"
+      locality: "10961 Berlin"
+      url: "https://www.schwarzerisse.de"
+      lat: 52.4919487
+      lon: 13.3889569
+    - name: "She said"
+      street: "Kottbusser Damm 79"
+      locality: "10967 Berlin"
+      url: "https://www.shesaid.de"
+      lat: 52.4915258
+      lon: 13.4233067
+    - name: "Spätkauf L5"
+      street: "Lenaustraße 5"
+      locality: "12047 Berlin"
+      url: "https://www.instagram.com/spaetverkauf/"
+      lat: 52.4899872
+      lon: 13.4254940
+- city: "Bern, Schweiz"
+  shops:
+    - name: "Queer Books"
+      street: "Herrengasse 30"
+      locality: "3011 Bern"
+      url: "https://www.queerbooks.ch"
+      lat: 46.9471710
+      lon: 7.4494839
+- city: "Bielefeld"
+  shops:
+    - name: "Buchladen Eulenspiegel"
+      street: "Hagenbruchstraße 7"
+      locality: "33602 Bielefeld"
+      url: "https://eulenspiegel.buchhandlung.de/shop/"
+      lat: 52.0212596
+      lon: 8.5307784
+    - name: "Infoladen Anschlag"
+      street: "Heeper Str. 132"
+      locality: "33607 Bielefeld"
+      url: "https://infoladenanschlag.wordpress.com/"
+      lat: 52.0218959
+      lon: 8.5562582
+    - name: "mondo buchhandlung"
+      street: "Elsa-Brändström-Str. 23"
+      locality: "33602 Bielefeld"
+      url: "https://mondo-bielefeld.de"
+      lat: 52.0250013
+      lon: 8.5284460
+- city: "Bonn"
+  shops:
+    - name: "Le Sabot Buchhandlung"
+      street: "Breite Str. 76"
+      locality: "53111 Bonn"
+      url: "http://www.lesabot.de/"
+      lat: 50.7396220
+      lon: 7.0965472
+- city: "Bremen"
+  shops:
+    - name: "Albatros Buchhandlung"
+      street: "Fedelhören 91"
+      locality: "28203 Bremen"
+      url: "https://albatros-buch.de/"
+      lat: 53.0776387
+      lon: 8.8172911
+    - name: "Golden Shop"
+      street: "Fehrfeld 4"
+      locality: "28203 Bremen"
+      url: "https://thegoldenshop.org/"
+      lat: 53.0733664
+      lon: 8.8246114
+- city: "Chemnitz"
+  shops:
+    - name: "Buchhandlung Universitas"
+      street: "Reichenhainer Str. 55"
+      locality: "09126 Chemnitz"
+      url: "https://universitas.buchkatalog.de/"
+      lat: 50.8151661
+      lon: 12.9307280
+- city: "Dortmund"
+  shops:
+    - name: "Black Pigeon"
+      street: "Scharnhorststr. 50"
+      locality: "44147 Dortmund"
+      url: "https://black-pigeon.org/"
+      lat: 51.5210490
+      lon: 7.4464261
+- city: "Dresden"
+  shops:
+    - name: "König Kurt"
+      street: "Rudolf-Leonhard-Str. 39"
+      locality: "01097 Dresden"
+      url: "https://www.koenig-kurt.de/"
+      lat: 51.0767885
+      lon: 13.7511484
+- city: "Düsseldorf"
+  shops:
+    - name: "BiBaBuZe Buchhandlung"
+      street: "Aachener Str. 1"
+      locality: "40223 Düsseldorf"
+      url: "https://www.bibabuze.de/"
+      lat: 51.2076247
+      lon: 6.7765022
+- city: "Erfurt"
+  shops:
+    - name: "Sonderausgabe Shop"
+      street: "Predigerstraße 12"
+      locality: "99084 Erfurt"
+      url: "https://kleinerampe.de/"
+      lat: 50.9767453
+      lon: 11.0285237
+- city: "Flensburg"
+  shops:
+    - name: "Carl-von-Ossietzky Buchhandlung"
+      street: "Große Straße 34"
+      locality: "24937 Flensburg"
+      url: "https://www.cvo-buchladen.de/"
+      lat: 54.7880645
+      lon: 9.4326154
+- city: "Frankfurt am Main"
+  shops:
+    - name: "Karl Marx Buchhandlung"
+      street: "Jordanstr. 11"
+      locality: "60486 Frankfurt am Main"
+      url: "https://karl-marx-buchhandlung.de/www/"
+      lat: 50.1184553
+      lon: 8.6486050
+- city: "Freiburg"
+  shops:
+    - name: "Buchhandlung Schwarz"
+      street: "Günterstalstr. 44"
+      locality: "79100 Freiburg"
+      url: "https://www.buchhandlung-schwarz.de/"
+      lat: 47.9854018
+      lon: 7.8473252
+    - name: "jos fritz. Bücher"
+      street: "Wilhelmstr. 15"
+      locality: "79098 Freiburg"
+      url: "https://www.josfritz.de"
+      lat: 47.9944661
+      lon: 7.8413803
+- city: "Hamburg"
+  shops:
+    - name: "Buchhandlung Schanzenviertel"
+      street: "Schulterblatt 55"
+      locality: "20357 Hamburg"
+      url: "https://www.schanzenbuch.com/"
+      lat: 53.5611830
+      lon: 9.9624581
+    - name: "Fuck Yeah Sexshopkollektiv"
+      street: "Caffamacherreihe 43"
+      locality: "20355 Hamburg"
+      url: "https://fuckyeah.shop/"
+      lat: 53.5552260
+      lon: 9.9840289
+    - name: "Hanseplatte"
+      street: "Neuer Kamp 32"
+      locality: "20357 Hamburg"
+      url: "https://www.hanseplatte.de/"
+      lat: 53.5582067
+      lon: 9.9684646
+    - name: "Infoladen Schwarzmarkt"
+      street: "Kleiner Schäferkamp 46"
+      locality: "20357 Hamburg"
+      url: "https://schwarzmarkt.noblogs.org/"
+      lat: 53.5662830
+      lon: 9.9670395
+    - name: "Infoladen Wilhelmsburg"
+      street: "Fährstraße 48"
+      locality: "21107 Hamburg"
+      url: "https://infoladen-wilhelmsburg.blackblogs.org/"
+      lat: 53.5157092
+      lon: 9.9868039
+- city: "Hannover"
+  shops:
+    - name: "ANNABEE Buchladen"
+      street: "Stephanusstr. 12-14"
+      locality: "30449 Hannover"
+      url: "https://www.annabee.de/"
+      lat: 52.3687093
+      lon: 9.7145900
+- city: "Hildesheim"
+  shops:
+    - name: "Ameis Buchecke"
+      street: "Goschenstraße 29"
+      locality: "31134 Hildesheim"
+      url: "https://ameis.buchhandlung.de/shop/"
+      lat: 52.1470013
+      lon: 9.9575910
+- city: "Kassel"
+  shops:
+    - name: "Infoladen An Der Halitstraße"
+      street: "Holländische Str. 88"
+      locality: "34127 Kassel"
+      url: "https://infoladenkassel.noblogs.org/"
+      lat: 51.3285906
+      lon: 9.4997260
+- city: "Kiel"
+  shops:
+    - name: "Buchladen Zapata"
+      street: "Wilhelmplatz 6"
+      locality: "24116 Kiel"
+      url: "http://www.zapata-buch.de/"
+      lat: 54.3243587
+      lon: 10.1200034
+- city: "Köln"
+  shops:
+    - name: "Buchladen Siebter Himmel"
+      street: "Brüsseler Straße 67"
+      locality: "50672 Köln"
+      url: "https://www.siebterhimmel.de/"
+      lat: 50.9397960
+      lon: 6.9345234
+    - name: "Bücherwelt"
+      street: "Venloer Str. 263"
+      locality: "50823 Köln"
+      url: "https://www.genialokal.de/buchhandlung/koeln/buecherwelt-ehrenfeld/"
+      lat: 50.9473587
+      lon: 6.9222594
+- city: "Leipzig"
+  shops:
+    - name: "Bambule Shop"
+      street: "Demmeringstraße 32"
+      locality: "04177 Leipzig"
+      url: "https://bambule.shop/"
+      lat: 51.3378604
+      lon: 12.3321046
+    - name: "drift Buchhandlung"
+      street: "Karl-Heine-Str.83"
+      locality: "04229 Leipzig"
+      url: "https://drift-books.de/"
+      lat: 51.3307980
+      lon: 12.3322158
+    - name: "el libro"
+      street: "Bornaische Str. 3d"
+      locality: "04277 Leipzig"
+      url: "https://www.genialokal.de/buchhandlung/leipzig/el-libro/"
+      lat: 51.3095123
+      lon: 12.3748088
+    - name: "Juicy Sexshop"
+      street: "Arno-Nitzsche-Straße 20"
+      locality: "04277 Leipzig"
+      url: "https://juicyshop.de/"
+      lat: 51.3099690
+      lon: 12.3795812
+    - name: "Schwarzwurzel OHG"
+      street: "Erich-Köhn-Straße 65"
+      locality: "04177 Leipzig"
+      url: "https://www.schwarzwurzel.org/"
+      lat: 51.3390261
+      lon: 12.3271864
+    - name: "Sexladen Voegelei"
+      street: "Wurzner Str. 13"
+      locality: "04315 Leipzig"
+      url: "https://voegelei.de/"
+      lat: 51.3395091
+      lon: 12.4075654
+- city: "Luzern, Schweiz"
+  shops:
+    - name: "ROMP Info- und Plattenladen"
+      street: "Steinenstrasse 17"
+      locality: "6004 Luzern"
+      url: "https://www.romp.ch/"
+      lat: 47.0597595
+      lon: 8.3088246
+- city: "Marburg"
+  shops:
+    - name: "Roter Stern Buchhandlung"
+      street: "Am Grün 28-30"
+      locality: "35037 Marburg"
+      url: "https://www.roter-stern.de/"
+      lat: 50.8066682
+      lon: 8.7719169
+- city: "München"
+  shops:
+    - name: "Buchhandlung Blattgold Literatur"
+      street: "Bunzlauer Platz 7"
+      locality: "80992 München"
+      url: "https://www.genialokal.de/buchhandlung/muenchen/blattgold-literatur/"
+      lat: 48.1785151
+      lon: 11.5055090
+    - name: "Glitch Buchladen"
+      street: "Barer Str. 70"
+      locality: "80799 München"
+      url: "https://glitchbookstore.de/"
+      lat: 48.1517865
+      lon: 11.5739138
+- city: "Nürnberg"
+  shops:
+    - name: "Buchhandlung Jakob"
+      street: "Hefnersplatz 8"
+      locality: "90402 Nürnberg"
+      url: "https://www.buch-jakob.de/shop/"
+      lat: 49.4510307
+      lon: 11.0728510
+- city: "Osnabrück"
+  shops:
+    - name: "Buchhandlung zur Heide"
+      street: "Dielingerstraße 42B"
+      locality: "49074 Osnabrück"
+      url: "https://buch-zur-heide.de/"
+      lat: 52.2756289
+      lon: 8.0420209
+- city: "Potsdam"
+  shops:
+    - name: "Sputnik"
+      street: "Charlottenstraße 28"
+      locality: "14467 Potsdam"
+      url: "https://buchladen-sputnik.de/"
+      lat: 52.3992821
+      lon: 13.0548861
+- city: "Tübingen"
+  shops:
+    - name: "Frauenbuchladen Thalestris"
+      street: "Bursagasse 2"
+      locality: "72070 Tübingen"
+      url: "https://frauenbuchladen.buchkatalog.de/"
+      lat: 48.5194180
+      lon: 9.0556486
+- city: "Weimar"
+  shops:
+    - name: "Teehaus Teuner"
+      street: "Steubenstr. 12"
+      locality: "99423 Weimar"
+      url: "https://www.teehaus-teuner.de/"
+      lat: 50.9775517
+      lon: 11.3261062
+- city: "Wien, Österreich"
+  shops:
+    - name: "ChickLit"
+      street: "Kleeblattgasse 7"
+      locality: "1010 Wien"
+      url: "http://chicklit.at/"
+      lat: 48.2108001
+      lon: 16.3701558
+    - name: "Libreria Utopia - radical bookstore vienna"
+      street: "Preysinggasse 26-28/1"
+      locality: "1150 Wien"
+      url: "https://radicalbookstore.com/"
+      lat: 48.1980597
+      lon: 16.3263184
+    - name: "Stuwerbuch"
+      street: "Stuwerstr. 42"
+      locality: "1020 Wien"
+      url: "http://www.stuwerbuch.at/"
+      lat: 48.2186773
+      lon: 16.4039661
+- city: "Zürich, Schweiz"
+  shops:
+    - name: "Paranoia City Buchladen"
+      street: "Ankerstraße 12"
+      locality: "8004 Zürich"
+      url: "https://paranoiacity.ch/"
+      lat: 47.3728560
+      lon: 8.5241849

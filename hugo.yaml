@@ -1,0 +1,31 @@
+baseURL: https://boykott-magazin.de/
+locale: de-DE
+title: BOYKOTT MAGAZIN
+enableRobotsTXT: true
+disableKinds:
+  - taxonomy
+  - term
+module:
+  hugoVersion:
+    min: "0.158.0"
+  mounts:
+    - source: assets
+      target: assets
+    # fonts and MapLibre, built by the flake (nix/packages/web-assets); `nix develop` and
+    # `nix build` link them to .web-assets
+    - source: .web-assets
+      target: assets
+params:
+  logo: /boykott.svg
+  social:
+    instagram: https://www.instagram.com/boykott_magazin/
+    facebook: https://www.facebook.com/boykottmagazin
+  meta:
+    description: "Das Geschlechtersystem, in dem wir leben, ist gewaltvoll und ungerecht. Wir wollen gemeinsam ausloten, wie ein (pro)feministisches, herrschaftsfreies Handeln für (cis) Männer aussehen kann."
+  newsletter:
+    # Sendinblue (Brevo) sign-up form; assets/js/newsletter.js posts to it in the background
+    action: "https://e89eb548.sibforms.com/serve/MUIEAJUTC61jOVdrM_S_geT7YBPwUa-LRo4td8kRAs8hn5Hi6Jx2aH4djCvlQdyxRjExTHGHJ5hBR5B4gP7ZasO0iLDYQ-niKnNmjp09YbgYBCvXNWXaN0n9zMGVyB3o0wAL9S2Iwbpi3XM07ggmnBR-soogCt9KqmSMm5ROIxms5d3mBGmC9PTIGDr0FN8Fgen2DvY5PFJ0s1fK"
+permalinks:
+  page:
+    # articles live in category folders but keep their URL directly below the edition
+    ausgaben: /:sections[:last]/:contentbasename/

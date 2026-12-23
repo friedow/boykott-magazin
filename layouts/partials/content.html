@@ -1,0 +1,29 @@
+<header>
+  <h1 class="title">{{ .Title }}</h1>
+</header>
+
+{{ with .Params.authors }}
+  <p class="article-byline">{{ delimit . ", " }}</p>
+{{ end }}
+
+<section class="article-text">
+  <div class="article-content">
+    {{ .Content }}
+    {{ with .Params.authors }}
+      <section class="article-authors" aria-label="Autor:innen">
+        {{ range . }}
+          <p class="article-author">
+            <span class="article-author-name">{{ . }}</span>
+            {{ if isset hugo.Data.authors . }}
+              {{ with (index hugo.Data.authors .).description }}
+                <span class="article-author-description">{{ . }}</span>
+              {{ end }}
+            {{ else }}
+              {{ warnf "Autor:in %q fehlt in data/authors.yaml" . }}
+            {{ end }}
+          </p>
+        {{ end }}
+      </section>
+    {{ end }}
+  </div>
+</section>

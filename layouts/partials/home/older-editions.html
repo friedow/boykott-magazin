@@ -1,0 +1,14 @@
+{{- /* Links to the editions before the current one. Context: the editions, newest first. */ -}}
+{{ with . }}
+  <div class="editions">
+    <p class="section-label">Alte Ausgaben</p>
+    {{ range . }}
+      <div class="edition-item">
+        <a href="{{ .RelPermalink }}">
+          <h3>{{ .Title }}</h3>
+        </a>
+        {{ partial "date-field.html" (dict "date" .Date "format" "2006") }}
+      </div>
+    {{ end }}
+  </div>
+{{ end }}

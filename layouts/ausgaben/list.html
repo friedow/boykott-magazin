@@ -1,0 +1,48 @@
+{{ define "main" }}
+  <main class="editions-page">
+    {{ $editions := .Sections.ByDate.Reverse }}
+    {{ $order := relref . "/kaufen" }}
+
+    {{ with $editions }}
+      {{ $latest := index . 0 }}
+      <section class="editions-latest">
+        <p class="section-label">Unsere neueste Ausgabe erhältlich in Buchläden</p>
+
+        <article class="edition-grid">
+          <div class="edition-content">
+            <a href="{{ $order }}"><h2 class="edition-title">{{ $latest.Title }}</h2></a>
+            <div class="edition-description">{{ $latest.Content }}</div>
+            <a href="{{ $order }}" class="btn">Kaufen</a>
+          </div>
+          <div class="edition-year">
+            <span>{{ $latest.Date.Format "2006" }}</span>
+          </div>
+          <a class="edition-cover" href="{{ $order }}">
+            {{ partial "img.html" (dict "src" $latest.Params.image "alt" (printf "Cover %s" $latest.Title) "load" "high" "sizes" "cover") }}
+          </a>
+        </article>
+      </section>
+    {{ end }}
+
+    {{ with after 1 $editions }}
+      <section class="editions-older">
+        <p class="section-label">Alte Ausgaben online lesen</p>
+        {{ range $i, $edition := . }}
+          <article class="edition-grid{{ if eq (mod $i 2) 0 }} flipped{{ end }}">
+            <div class="edition-content">
+              <a href="{{ $edition.RelPermalink }}"><h2 class="edition-title">{{ $edition.Title }}</h2></a>
+              <div class="edition-description">{{ $edition.Content }}</div>
+              <a href="{{ $edition.RelPermalink }}" class="btn">Online lesen</a>
+            </div>
+            <div class="edition-year">
+              <span>{{ $edition.Date.Format "2006" }}</span>
+            </div>
+            <a class="edition-cover" href="{{ $edition.RelPermalink }}">
+              {{ partial "img.html" (dict "src" $edition.Params.image "alt" (printf "Cover %s" $edition.Title) "sizes" "cover") }}
+            </a>
+          </article>
+        {{ end }}
+      </section>
+    {{ end }}
+  </main>
+{{ end }}

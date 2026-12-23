@@ -1,0 +1,12 @@
+{{- /*
+  Publication date with its label, nothing for a missing date.
+  Context: dict date, and optionally format (default: day, month name and year).
+*/ -}}
+{{ with .date }}
+  {{ if not .IsZero }}
+    <div class="date-field">
+      <span class="date-label">Veröffentlicht</span>
+      <time datetime="{{ .Format "2006-01-02" }}">{{ time.Format ($.format | default "2. January 2006") . }}</time>
+    </div>
+  {{ end }}
+{{ end }}

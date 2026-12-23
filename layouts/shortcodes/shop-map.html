@@ -1,0 +1,65 @@
+{{- /* Map and list of the shops in data/shops.yaml; assets/js/shop-map.js puts the list on the map. */ -}}
+{{- $mapCSS := resources.Get "vendor/maplibre-gl/maplibre-gl.css" | fingerprint -}}
+{{- $mapJS := resources.Get "vendor/maplibre-gl/maplibre-gl.js" | fingerprint -}}
+{{- $shopMapJS := partialCached "js.html" "js/shop-map.js" "js/shop-map.js" -}}
+{{- /* MapLibre's licence asks to ship its notice along with it */ -}}
+{{- (resources.Get "vendor/maplibre-gl/LICENSE.txt").Publish -}}
+<div class="shop-finder">
+  <div class="shop-map" role="region" aria-label="Karte der Läden" data-icon="{{ "favicon.svg" | relURL }}"></div>
+  {{- /*
+    MapLibre is a megabyte of script: fetched only once the map comes near the screen, and
+    without holding up the page, neither its first paint (stylesheet) nor DOMContentLoaded
+    (deferred script). shop-map.js runs once both are in. Failing to load leaves the list alone.
+  */}}
+  <script>
+    (function () {
+      const map = document.currentScript.previousElementSibling;
+      const load = (element) =>
+        new Promise((resolve, reject) => {
+          element.onload = resolve;
+          element.onerror = reject;
+          document.head.append(element);
+        });
+      const style = ({ href, integrity }) =>
+        Object.assign(document.createElement("link"), { rel: "stylesheet", href, integrity });
+      const script = ({ src, integrity }) => Object.assign(document.createElement("script"), { src, integrity });
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          observer.disconnect();
+          Promise.all([
+            load(style({ href: {{ $mapCSS.RelPermalink }}, integrity: {{ $mapCSS.Data.Integrity }} })),
+            load(script({ src: {{ $mapJS.RelPermalink }}, integrity: {{ $mapJS.Data.Integrity }} })),
+          ])
+            .then(() => load(script({ src: {{ $shopMapJS.RelPermalink }}, integrity: {{ $shopMapJS.Data.Integrity }} })))
+            .catch(() => {
+              map.hidden = true;
+            });
+        },
+        { rootMargin: "200px" },
+      );
+      observer.observe(map);
+    })();
+  </script>
+
+  <div class="shop-list">
+    {{- range hugo.Data.shops }}
+    <section class="shop-city">
+      <h2>{{ .city }}</h2>
+      <ul>
+        {{- range .shops }}
+        <li class="shop" data-lat="{{ .lat }}" data-lon="{{ .lon }}">
+          <span class="shop-name">{{ .name }}</span>
+          <span class="shop-meta">
+            <span class="shop-street">{{ .street }}</span>,
+            <span class="shop-locality">{{ .locality }}</span>
+            {{- with .url }} · <a class="shop-url" href="{{ . }}">Website</a>{{ end }}
+          </span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+</div>

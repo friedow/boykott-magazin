@@ -1,0 +1,25 @@
+{{ define "main" }}
+  {{/* the latest five news: the newest large on top, the other four in the list below */}}
+  {{ $news := first 5 (site.GetPage "/news").RegularPages.ByDate.Reverse }}
+  {{ $editions := (site.GetPage "/ausgaben").Sections.ByDate.Reverse }}
+
+  <main>
+    {{ partial "img.html" (dict "src" "/boykott.svg" "alt" "BOYKOTT" "class" "boykott-banner" "load" "eager") }}
+
+    {{ with $news }}
+      {{ partial "home/hero.html" (index . 0) }}
+    {{ end }}
+
+    <div class="content-columns">
+      {{ partial "article-list.html" (dict "pages" (after 1 $news) "label" "Neuigkeiten" "sizes" "home-news") }}
+
+      <aside class="sidebar">
+        {{ with $editions }}
+          {{ partial "home/current-edition.html" (index . 0) }}
+        {{ end }}
+        {{ partial "home/older-editions.html" (after 1 $editions) }}
+        {{ partial "newsletter-form.html" . }}
+      </aside>
+    </div>
+  </main>
+{{ end }}

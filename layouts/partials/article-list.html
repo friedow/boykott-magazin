@@ -1,0 +1,31 @@
+{{- /*
+  Teasers of pages (news), with image, summary and date, in two columns.
+  Context: dict pages, sizes (preset in image-sizes.html for the teaser images), and
+  optionally label (a section label above the columns).
+*/ -}}
+{{ with .pages }}
+  <section class="article-list">
+    {{ with $.label }}<p class="section-label">{{ . }}</p>{{ end }}
+    {{/* Alternate entries between two columns so they read row by row: newest at the top of both. */}}
+    {{ range $column := slice 0 1 }}
+      <div class="article-column">
+        {{ range $index, $page := $.pages }}
+          {{ if eq (mod $index 2) $column }}
+            <article{{ with .Params.image }} class="has-image"{{ end }} style="order: {{ $index }}">
+              {{ with .Params.image }}
+                <a class="article-image" href="{{ $page.RelPermalink }}">
+                  {{ partial "img.html" (dict "src" . "alt" "" "sizes" $.sizes) }}
+                </a>
+              {{ end }}
+              <div class="article-body">
+                <a href="{{ .RelPermalink }}"><h2>{{ .LinkTitle }}</h2></a>
+                <p>{{ .Summary }}</p>
+                {{ partial "date-field.html" (dict "date" .Date) }}
+              </div>
+            </article>
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ end }}
+  </section>
+{{ end }}

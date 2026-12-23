@@ -1,0 +1,32 @@
+{{- /*
+  Share image for OpenGraph/Twitter.
+  Context: image path as stored in front matter params.image, e.g. /news/images/crowdfunding.webp.
+  Returns: dict url, width, height, large. Width/height 0 means "unknown, omit dimension tags".
+  Raster images (page resources or assets) are scaled to fill 1200x630 without cropping and
+  padded with white bars.
+*/ -}}
+{{- $src := . -}}
+{{- $res := partial "resource.html" $src -}}
+{{- $result := dict -}}
+{{- if and $res (in (slice "jpeg" "png" "webp" "gif") $res.MediaType.SubType) -}}
+  {{- $r := false -}}
+  {{- if lt (mul $res.Width 630) (mul $res.Height 1200) -}}
+    {{- $r = $res.Resize "x630 jpg q85" -}}
+  {{- else -}}
+    {{- $r = $res.Resize "1200x jpg q85" -}}
+  {{- end -}}
+  {{- $dx := sub 1200 $r.Width -}}
+  {{- $l := div $dx 2 -}}
+  {{- $rt := sub $dx $l -}}
+  {{- $dy := sub 630 $r.Height -}}
+  {{- $t := div $dy 2 -}}
+  {{- $b := sub $dy $t -}}
+  {{- $og := $r.Filter (images.Padding $t $rt $b $l "#ffffff") -}}
+  {{- $result = dict "url" $og.Permalink "width" $og.Width "height" $og.Height "large" true -}}
+{{- else -}}
+  {{- warnf "seo/image: %q is no raster image resource; using it unprocessed" $src -}}
+  {{- $url := $src | absURL -}}
+  {{- with $res }}{{ $url = .Permalink }}{{ end -}}
+  {{- $result = dict "url" $url "width" 0 "height" 0 "large" true -}}
+{{- end -}}
+{{- return $result -}}

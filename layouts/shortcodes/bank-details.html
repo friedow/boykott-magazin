@@ -1,0 +1,32 @@
+{{- /*
+  Bank details after a GiroCode (EPC QR code, version 002, UTF-8) that banking apps scan into
+  a prefilled transfer. The lines follow the EPC069-12 layout: BIC, name, IBAN, amount, purpose
+  code and structured reference stay as given or empty, the remittance text goes in line 11.
+*/ -}}
+{{- $name := .Get "name" -}}
+{{- $iban := .Get "iban" -}}
+{{- $bic := .Get "bic" -}}
+{{- $purpose := .Get "purpose" -}}
+{{- $epc := slice "BCD" "002" "1" "SCT" $bic $name (replace $iban " " "") "" "" "" $purpose -}}
+{{- $qr := images.QR (delimit $epc "\n") (dict "level" "medium" "scale" 6) -}}
+<div class="bank-details">
+  <figure class="bank-qr">
+    <img src="{{ $qr.RelPermalink }}" width="{{ $qr.Width }}" height="{{ $qr.Height }}" alt="GiroCode für eine Überweisung an {{ $name }}">
+    <figcaption>Mit der Banking-App scannen</figcaption>
+  </figure>
+  <div class="bank-account">
+    <p><strong>{{ $name }}</strong></p>
+    <ul>
+      {{- with .Get "bank" }}
+      <li>Bank: {{ . }}</li>
+      {{- end }}
+      <li>IBAN: {{ $iban }}</li>
+      {{- with $bic }}
+      <li>BIC: {{ . }}</li>
+      {{- end }}
+      {{- with $purpose }}
+      <li>Verwendungszweck: „{{ . }}“</li>
+      {{- end }}
+    </ul>
+  </div>
+</div>

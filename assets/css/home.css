@@ -1,0 +1,234 @@
+/* boykott banner */
+.boykott-banner {
+  display: block;
+  width: 100%;
+  padding-bottom: 2rem;
+  border-bottom: 2px solid;
+}
+
+/* hero */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  text-transform: uppercase;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.hero-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  p {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    hyphens: auto;
+  }
+
+  .date-field {
+    margin-top: auto;
+  }
+}
+
+.hero-image {
+  display: block;
+
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+}
+
+/* content columns */
+.content-columns {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+
+/* article list */
+.article-list > .section-label {
+  grid-column: 1 / -1;
+}
+
+.article-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 3rem;
+  align-items: start;
+  border-top: 1px solid;
+}
+
+.article-column {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.article-list article {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.article-image {
+  display: block;
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+.article-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+
+  h2 {
+    text-transform: uppercase;
+  }
+
+  p {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    hyphens: auto;
+  }
+
+  .date-field {
+    margin-top: auto;
+    padding-bottom: 0.5rem;
+  }
+}
+
+/* sidebar */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 3.5rem;
+  border-top: 1px solid;
+}
+
+/* current edition */
+.current-edition {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+
+  .section-label {
+    margin-bottom: 1rem;
+  }
+
+  img {
+    width: 100%;
+    display: block;
+  }
+}
+
+/* editions */
+.editions {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid;
+}
+
+.editions .section-label {
+  margin-bottom: 1rem;
+}
+
+.edition-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.edition-item + .edition-item {
+  margin-top: 1.25rem;
+}
+
+@media (max-width: 64rem) {
+  /* home: sidebar below the news */
+  .content-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3rem;
+  }
+
+  /* sidebar: current edition on the left, older ones and the newsletter on the right */
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+    gap: 3.5rem 3rem;
+    align-items: start;
+  }
+
+  .current-edition {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  /* the sidebar's own rule already runs above both columns */
+  .sidebar .editions {
+    grid-column: 2;
+    border-top: none;
+  }
+
+  .sidebar .newsletter {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* home */
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  /* sidebar back to one column, the older editions under a rule of their own */
+  .sidebar {
+    display: flex;
+    align-items: stretch;
+  }
+
+  .sidebar .editions {
+    border-top: 1px solid;
+  }
+
+  /* the featured news shows its image first, like the other entries */
+  .hero-image {
+    order: -1;
+  }
+
+  .hero-content {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .article-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .article-list > .section-label {
+    margin-bottom: 0;
+  }
+
+  /* articles of both columns become items of the list, sorted by their order */
+  .article-column {
+    display: contents;
+  }
+}

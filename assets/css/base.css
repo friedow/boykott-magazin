@@ -1,0 +1,74 @@
+/* reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* typography */
+h1,
+h2 {
+  font-family: var(--font-archivo);
+}
+
+h2,
+h1 {
+  font-weight: normal;
+}
+
+body,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+  font-family: var(--font-sans);
+}
+
+em,
+i {
+  font-family: var(--font-serif);
+}
+
+a:has(:is(h1, h2, h3, h4, h5, h6)) {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* body */
+body {
+  max-width: 84rem; /* 80rem content + 2 × 2rem padding (border-box) */
+  margin: 0 auto;
+  padding: 0 2rem;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* main */
+main {
+  padding: 2rem 0 4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+@media (max-width: 48rem) {
+  body {
+    padding: 0 1rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    hyphens: auto;
+  }
+}

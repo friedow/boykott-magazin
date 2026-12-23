@@ -1,0 +1,16 @@
+{{- /*
+  `sizes` for each place a picture is shown: how wide it is at each screen width. They follow
+  the layout in assets/css; change them with it. The breakpoints are the stylesheets' (48rem:
+  phones, 64rem: tablets); the page is 80rem wide at most, with 2rem (1rem on phones) beside it.
+  Returns: dict of preset name → sizes.
+*/ -}}
+{{- $presets := dict
+  "page" "(max-width: 48rem) calc(100vw - 2rem), min(100vw - 4rem, 80rem)"
+  "half" "(max-width: 48rem) calc(100vw - 2rem), min(50vw - 3.5rem, 38.5rem)"
+  "measure" "(max-width: 48rem) calc(100vw - 2rem), 42rem"
+  "columns" "(max-width: 48rem) calc(100vw - 2rem), (max-width: 64rem) calc(50vw - 3.5rem), min(33.3vw - 3.3rem, 24.7rem)"
+  "cover" "(max-width: 48rem) min(100vw - 2rem, 24rem), (max-width: 64rem) 24rem, min(50vw - 12rem, 30rem)"
+  "home-news" "(max-width: 48rem) calc(100vw - 2rem), (max-width: 64rem) calc(50vw - 3.5rem), min(37.5vw - 5.25rem, 26.25rem)"
+  "home-sidebar" "(max-width: 48rem) calc(100vw - 2rem), (max-width: 64rem) calc(50vw - 3.5rem), min(25vw - 2.5rem, 18.5rem)"
+-}}
+{{- return $presets -}}

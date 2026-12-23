@@ -1,0 +1,191 @@
+/* header & footer */
+body > header,
+body > footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+
+  menu {
+    display: flex;
+    gap: 2rem;
+  }
+}
+
+body > header {
+  padding: 2rem 0 1rem;
+  border-bottom: 2px solid black;
+
+  img {
+    display: block;
+    height: 1.5rem;
+    width: auto;
+  }
+}
+
+body > header nav {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.social-links {
+  gap: 1rem;
+
+  a {
+    display: flex;
+  }
+}
+
+body > footer {
+  padding: 0.5rem 0;
+  border-top: 1px solid black;
+  margin-top: auto;
+
+  p {
+    margin: 0;
+    font-weight: 300;
+  }
+
+  /* the feed icon, last in the menu, centred on the links' line */
+  menu {
+    align-items: center;
+  }
+
+  .feed-link {
+    display: flex;
+  }
+}
+
+/* menu toggle, shown on small screens only */
+.menu-toggle {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  /* anchor jumps (footnotes) land below the sticky header */
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  /* header: logo + hamburger, menu folds out below; stays in view while scrolling */
+  body > header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 1.25rem 0 0.75rem;
+    background: white;
+    /* paint the side gutters too, so scrolled content doesn't show beside it */
+    box-shadow:
+      -1rem 0 white,
+      1rem 0 white;
+  }
+
+  .menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    background: none;
+    color: inherit;
+
+    &:hover {
+      background: none;
+    }
+  }
+
+  .menu-toggle-icon,
+  .menu-toggle-icon::before,
+  .menu-toggle-icon::after {
+    display: block;
+    width: 1.5rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s;
+  }
+
+  .menu-toggle-icon {
+    position: relative;
+  }
+
+  .menu-toggle-icon::before,
+  .menu-toggle-icon::after {
+    content: "";
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-toggle-icon::before {
+    top: -0.45rem;
+  }
+
+  .menu-toggle-icon::after {
+    top: 0.45rem;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon {
+    background: transparent;
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] .menu-toggle-icon::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+
+  body > header nav {
+    display: none;
+    flex-basis: 100%;
+  }
+
+  body > header nav.is-open {
+    display: block;
+  }
+
+  body > header nav menu {
+    flex-direction: column;
+    gap: 0;
+    padding-top: 0.75rem;
+  }
+
+  body > header nav a {
+    display: block;
+    padding: 0.75rem 0;
+    font-size: 1.25rem;
+    border-top: 1px solid currentColor;
+  }
+
+  body > header nav .social-links {
+    flex-direction: row;
+    gap: 1.5rem;
+    padding-top: 0;
+    border-top: 1px solid currentColor;
+
+    a {
+      padding: 0.75rem 0;
+      border-top: none;
+    }
+  }
+
+  /* footer: stacked, one link per line */
+  body > footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 1rem 0;
+  }
+
+  body > footer nav menu {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+}

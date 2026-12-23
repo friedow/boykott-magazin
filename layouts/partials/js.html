@@ -1,0 +1,7 @@
+{{- /*
+  A script in assets/, bundled with its imports (js.Build), minified for production and
+  fingerprinted, so a new version gets a new URL.
+  Context: the path below assets/, e.g. js/menu.js.
+  Returns: the resource.
+*/ -}}
+{{- return (resources.Get . | js.Build (dict "minify" hugo.IsProduction) | fingerprint) -}}

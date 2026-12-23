@@ -1,0 +1,28 @@
+{{ define "main" }}
+  <main class="edition-detail-page">
+    <article class="edition-grid flipped">
+      <div class="edition-content">
+        <h1 class="edition-title">{{ .Title }}</h1>
+        <div class="edition-description">{{ .Content }}</div>
+      </div>
+      <div class="edition-year">
+        <span>{{ .Date.Format "2006" }}</span>
+      </div>
+      {{ partial "img.html" (dict "src" .Params.image "alt" (printf "Cover %s" .Title) "class" "edition-cover" "load" "high" "sizes" "cover") }}
+    </article>
+
+    {{ with .Sections.ByWeight }}
+      <section class="edition-toc" aria-labelledby="toc-heading">
+        <p class="toc-heading section-label" id="toc-heading">Inhaltsverzeichnis</p>
+        {{ range . }}
+          {{ $id := .File.ContentBaseName }}
+          {{/* categories without an intro have no page of their own (build.render: never) */}}
+          <h2 class="toc-category" id="{{ $id }}">
+            {{- with .RelPermalink }}<a href="{{ . }}">{{ end }}{{ .LinkTitle }}{{ with .RelPermalink }}</a>{{ end -}}
+          </h2>
+          {{ partial "toc-articles.html" (dict "pages" .Pages.ByWeight "labelledby" $id) }}
+        {{ end }}
+      </section>
+    {{ end }}
+  </main>
+{{ end }}

@@ -1,0 +1,19 @@
+{{- /* Newsletter sign-up; newsletter.js sends it to Sendinblue (Brevo) in the background. */ -}}
+<section class="newsletter">
+  <p class="section-label">Bleibt informiert.</p>
+  <p>Wir schreiben euch, wenn eine neue Ausgabe erscheint oder Veranstaltungen stattfinden.</p>
+  {{- /* field names are the ones the Sendinblue form expects */}}
+  <form action="{{ site.Params.newsletter.action }}" method="post">
+    <input type="email" name="EMAIL" placeholder="E-Mail-Adresse" autocomplete="email" aria-label="E-Mail-Adresse" required />
+    <label class="newsletter-consent">
+      <input type="checkbox" name="OPT_IN" value="1" required />
+      <span>Ich möchte den Newsletter erhalten und akzeptiere die <a href="{{ relref . "/datenschutz#newsletter" }}">Datenschutzerklärung</a>.</span>
+    </label>
+    {{- /* honeypot: Sendinblue drops sign-ups that fill it in */}}
+    <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden />
+    <input type="hidden" name="locale" value="de" />
+    <button type="submit">Abonnieren</button>
+    <p class="newsletter-status" role="status" hidden></p>
+  </form>
+  {{ partial "script.html" "js/newsletter.js" }}
+</section>
